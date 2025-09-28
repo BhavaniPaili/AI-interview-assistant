@@ -1,0 +1,11 @@
+export const QUESTION_DIFFICULTY = {
+  EASY: 'easy',
+  MEDIUM: 'medium',
+  HARD: 'hard',
+};
+
+export const QUESTION_TIMERS = {
+  [QUESTION_DIFFICULTY.EASY]: 20,
+  [QUESTION_DIFFICULTY.MEDIUM]: 60,
+  [QUESTION_DIFFICULTY.HARD]: 120,
+};

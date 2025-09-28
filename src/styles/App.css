@@ -1,0 +1,859 @@
+/* Reset and Base Styles - Keeping these as they are good practice */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* New: Set a base light color for better readability on dark background */
+  color: #e0e7ff;
+}
+
+/* --- Color & Theme Variables --- */
+:root {
+  --color-primary-bg: #1e293b; /* Slate-800 for main background */
+  --color-secondary-bg: #334155; /* Slate-700 for cards/bubbles */
+  --color-accent: #3b82f6; /* Modern Blue */
+  --color-accent-light: #60a5fa;
+  --color-text-primary: #f8fafc; /* White/Off-white */
+  --color-text-secondary: #94a3b8; /* Slate-400 */
+  --color-shadow-dark: rgba(0, 0, 0, 0.4);
+  --color-border: rgba(94, 114, 137, 0.3); /* Softer border */
+}
+
+/* Custom Scrollbar - Kept with new colors */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primary-bg);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-light);
+}
+
+/* Smooth transitions for all elements - Simplified and focused */
+* {
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+/* Main App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* New: Simplified, less busy dark background */
+  background: var(--color-primary-bg);
+  color: var(--color-text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed app-container::before - Simplifies the background noise */
+
+
+/* Header Styles */
+.app-header {
+  /* New: Solid color header for simplicity, minor opacity/blur kept for depth */
+  background: rgba(30, 41, 59, 0.95); /* Slightly darker slate-800 */
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* New: Softer shadow */
+  box-shadow: 0 4px 12px var(--color-shadow-dark);
+  position: relative;
+  z-index: 10;
+}
+
+.header-spacer {
+  width: 33.333333%;
+}
+
+.header-title {
+  width: 33.333333%;
+  text-align: center;
+}
+
+.header-title h1 {
+  font-size: 1.5rem; /* Slightly smaller, cleaner font */
+  font-weight: 700;
+  /* New: Simple, solid accent color for title */
+  color: var(--color-accent);
+  letter-spacing: -0.015em;
+  text-shadow: none; /* Removed heavy shadow */
+}
+
+.header-subtitle {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.25rem;
+}
+
+.header-actions {
+  width: 33.333333%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dashboard-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  /* New: Solid background with accent hover */
+  background-color: var(--color-secondary-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem; /* Sharper corners */
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed dashboard-btn::before for shimmer - simplifies interaction */
+
+.dashboard-btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text-primary);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.dashboard-btn-text {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .dashboard-btn-text {
+    display: inline;
+  }
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  /* New: Transparent background for main content to show app-container base */
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    padding: 1.5rem;
+  }
+}
+
+.chat-container {
+  max-width: 60rem; /* Slightly wider chat area */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Less vertical space between messages */
+  position: relative;
+}
+
+/* Chat Messages */
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.chat-message.user {
+  justify-content: flex-end;
+}
+
+.message-avatar {
+  flex-shrink: 0;
+  width: 2.5rem; /* Slightly smaller avatar */
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* New: Softer avatar styles */
+  box-shadow: none;
+  border: 2px solid var(--color-accent);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed avatar ::before and shimmer animation for a cleaner look */
+
+.message-avatar.bot {
+  background: var(--color-accent);
+  color: white;
+}
+
+.message-avatar.user {
+  background: var(--color-secondary-bg);
+  color: var(--color-text-secondary);
+}
+
+.message-bubble {
+  max-width: 32rem;
+  padding: 1rem 1.25rem; /* Smaller padding */
+  border-radius: 0.75rem; /* More modern, softer corner radius */
+  box-shadow: 0 4px 12px var(--color-shadow-dark); /* Softer shadow */
+  backdrop-filter: blur(4px); /* Less aggressive blur */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed message-bubble::before hover effect for simplicity */
+
+@media (min-width: 768px) {
+  .message-bubble {
+    max-width: 36rem;
+  }
+}
+
+.message-bubble.bot {
+  /* New: Lighter background for bot bubble */
+  background: var(--color-secondary-bg);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 0.75rem; /* Consistent radius */
+}
+
+.message-bubble.user {
+  /* New: Accent color for user bubble */
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-bottom-right-radius: 0.75rem; /* Consistent radius */
+}
+
+.message-text {
+  font-size: 1rem; /* Slightly larger, more readable font */
+  line-height: 1.6;
+  white-space: pre-wrap;
+  position: relative;
+  z-index: 1;
+  font-weight: 400;
+  /* User text is white, bot text is light gray (default) */
+  color: inherit;
+}
+
+.message-bubble.user .message-text {
+    color: white; /* Ensure text is white on blue background */
+}
+
+/* Loading Animation - Kept, but with new accent color */
+.loading-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.loading-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loading-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  animation: bounce 1.4s ease-in-out infinite both;
+}
+/* Kept the animation-delays and @keyframes bounce */
+
+/* Footer */
+.app-footer {
+  /* New: Simple, solid footer */
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-border);
+  padding: 1.5rem 2rem; /* Reduced padding */
+  box-shadow: 0 -4px 12px var(--color-shadow-dark);
+  position: relative;
+  z-index: 10;
+}
+
+.footer-container {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* Completion State */
+.completion-state {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.completion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem; /* Reduced padding */
+  background-color: rgba(34, 197, 94, 0.15); /* Green accent */
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: 0.75rem;
+  box-shadow: none;
+  margin-bottom: 0.5rem;
+}
+
+.completion-text {
+  color: #4ade80; /* Brighter green */
+  font-weight: 600;
+}
+
+.restart-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  /* New: Solid accent color for primary button */
+  background-color: var(--color-accent);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 1rem auto 0;
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.restart-btn:hover {
+  background-color: var(--color-accent-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* Question Card */
+.question-card {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  /* New: Simpler background */
+  background-color: var(--color-secondary-bg);
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px var(--color-shadow-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed question-card::before for simplicity */
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.question-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.question-number {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.question-indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-accent); /* Used accent color */
+  border-radius: 50%;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+/* Kept @keyframes pulse */
+
+.difficulty-badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid;
+}
+
+.difficulty-badge.easy {
+  color: #4ade80;
+  border-color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.15);
+}
+
+.difficulty-badge.medium {
+  color: #facc15;
+  border-color: #facc15;
+  background-color: rgba(250, 204, 21, 0.15);
+}
+
+.difficulty-badge.hard {
+  color: #f87171;
+  border-color: #f87171;
+  background-color: rgba(248, 113, 113, 0.15);
+}
+
+.question-text {
+  color: var(--color-text-secondary); /* Softer color for question text */
+  margin-bottom: 1rem;
+  font-size: 1rem; /* Larger font */
+  line-height: 1.7;
+}
+
+.timer-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  color: var(--color-text-secondary);
+}
+
+.timer-progress {
+  flex: 1;
+  background-color: rgba(94, 114, 137, 0.5); /* Darker track */
+  border-radius: 9999px;
+  height: 0.5rem; /* Thinner bar */
+  overflow: hidden;
+}
+
+.timer-bar {
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 0.5s ease;
+}
+
+.timer-bar.good {
+  background: var(--color-accent); /* Single color for good */
+}
+
+.timer-bar.warning {
+  background: #f97316; /* Orange */
+}
+
+.timer-bar.danger {
+  background: #dc2626; /* Red */
+}
+
+/* Error Message */
+.error-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background-color: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 0.875rem;
+}
+
+/* Input Form */
+.input-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /* New: Simpler background for input */
+  background: var(--color-secondary-bg);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px var(--color-shadow-dark);
+  backdrop-filter: blur(4px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed input-form::before and focus-within shadow for simplicity */
+.input-form:focus-within {
+    box-shadow: 0 0 0 2px var(--color-accent); /* Clean focus ring */
+}
+
+.upload-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Removed upload-btn::before shimmer */
+
+.upload-btn:hover {
+  color: var(--color-accent);
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent);
+  transform: none; /* Removed scale */
+}
+
+.upload-btn:disabled {
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.text-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.text-input::placeholder {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+
+.text-input:disabled {
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.send-btn {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background-color: #4b5563; /* Default inactive color */
+}
+
+/* Removed send-btn::before shimmer */
+
+.send-btn.active {
+  background: var(--color-accent);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.send-btn.active:hover {
+  background: var(--color-accent-light);
+  box-shadow: 0 6px 10px rgba(59, 130, 246, 0.4);
+  transform: translateY(-1px);
+}
+
+.send-btn:disabled {
+  background-color: #4b5563;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Dashboard Styles - Simplified and modernized */
+.dashboard-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background: transparent;
+}
+
+.dashboard-content {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+
+.dashboard-title-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dashboard-icon {
+  padding: 0.75rem;
+  background-color: var(--color-accent);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
+
+.dashboard-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.dashboard-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-accent);
+  color: white;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+
+.dashboard-back-btn:hover {
+  background-color: var(--color-accent-light);
+  box-shadow: 0 6px 10px rgba(59, 130, 246, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Slightly smaller min size */
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  background-color: var(--color-secondary-bg);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px var(--color-shadow-dark);
+}
+
+/* Kept stat-content, stat-info, stat-value */
+
+.stat-value.cyan {
+  color: var(--color-accent-light);
+}
+
+.stat-value.green {
+  color: #4ade80;
+}
+
+.stat-icon {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.stat-icon.blue {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.stat-icon.cyan {
+  background-color: rgba(59, 130, 246, 0.2); /* Same as blue for simplicity, using accent */
+}
+
+.stat-icon.green {
+  background-color: rgba(74, 222, 128, 0.2);
+}
+
+/* Results Table */
+.results-table-container {
+  background-color: var(--color-secondary-bg);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 25px var(--color-shadow-dark);
+  overflow: hidden;
+}
+
+.table-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-secondary-bg);
+}
+
+.table-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.results-table {
+  width: 100%;
+  text-align: left;
+}
+
+.table-head {
+  background-color: rgba(75, 85, 99, 0.2);
+}
+
+.table-head th {
+  padding: 0.75rem 1.5rem; /* Reduced vertical padding */
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table-body {
+  border-top: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.table-row {
+  border-bottom: 1px solid rgba(75, 85, 99, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row:hover {
+  background-color: rgba(75, 85, 99, 0.15);
+}
+
+.table-cell {
+  padding: 1rem 1.5rem;
+}
+
+.candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.candidate-avatar {
+  width: 2rem; /* Smaller avatar */
+  height: 2rem;
+  background: var(--color-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+
+.candidate-details h4 {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 0.125rem;
+}
+
+.candidate-details p {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Performance Bar Styles - Kept the existing colors, simplified background */
+.performance-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar-container {
+  width: 5rem;
+  background-color: rgba(94, 114, 137, 0.5);
+  border-radius: 9999px;
+  height: 0.5rem;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 0.5s ease;
+}
+
+/* Bar fill colors kept for status differentiation */
+
+.performance-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Performance label colors kept */
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: bold;
+  border: 1px solid;
+}
+
+/* Score badge colors kept */
+
+/* Empty State - Simplified appearance */
+.empty-state {
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state-icon {
+  padding: 1rem;
+  background-color: rgba(94, 114, 137, 0.3);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  width: fit-content;
+  color: var(--color-text-secondary);
+}
+
+.empty-state h3 {
+  color: var(--color-text-primary);
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.empty-state p {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Hidden class */
+.hidden {
+  display: none;
+}
