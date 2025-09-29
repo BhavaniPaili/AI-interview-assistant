@@ -64,9 +64,6 @@ body {
   overflow: hidden;
 }
 
-/* Removed app-container::before - Simplifies the background noise */
-
-
 /* Header Styles */
 .app-header {
   /* New: Solid color header for simplicity, minor opacity/blur kept for depth */
@@ -129,8 +126,6 @@ body {
   position: relative;
   overflow: hidden;
 }
-
-/* Removed dashboard-btn::before for shimmer - simplifies interaction */
 
 .dashboard-btn:hover {
   background-color: var(--color-accent);
@@ -202,8 +197,6 @@ body {
   overflow: hidden;
 }
 
-/* Removed avatar ::before and shimmer animation for a cleaner look */
-
 .message-avatar.bot {
   background: var(--color-accent);
   color: white;
@@ -224,7 +217,12 @@ body {
   overflow: hidden;
 }
 
-/* Removed message-bubble::before hover effect for simplicity */
+/* New style to make bot question bubble stand out slightly (optional) */
+.message-bubble.bot-question {
+  background-color: rgba(94, 114, 137, 0.2); /* Lighter/more transparent background */
+  border-left: 4px solid var(--color-accent); /* Blue accent bar */
+}
+
 
 @media (min-width: 768px) {
   .message-bubble {
@@ -261,7 +259,7 @@ body {
     color: white; /* Ensure text is white on blue background */
 }
 
-/* Loading Animation - Kept, but with new accent color */
+/* Loading Animation - Made Faster */
 .loading-message {
   display: flex;
   align-items: flex-start;
@@ -279,9 +277,53 @@ body {
   height: 0.5rem;
   background-color: var(--color-accent);
   border-radius: 50%;
-  animation: bounce 1.4s ease-in-out infinite both;
+  /* **MODIFIED**: Animation speed increased from 1.4s to 0.7s */
+  animation: bounce 0.7s ease-in-out infinite both;
 }
-/* Kept the animation-delays and @keyframes bounce */
+
+.loading-dot:nth-child(1) {
+    /* **MODIFIED**: Delay adjusted for new speed */
+  animation-delay: 0s;
+}
+
+.loading-dot:nth-child(2) {
+    /* **MODIFIED**: Delay adjusted for new speed */
+  animation-delay: 0.1s; 
+}
+
+.loading-dot:nth-child(3) {
+    /* **MODIFIED**: Delay adjusted for new speed */
+  animation-delay: 0.2s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.0);
+  }
+}
+
+/* Timer Indicator - New element for chat flow */
+.timer-footer-indicator {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-secondary-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px var(--color-shadow-dark);
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.timer-footer-indicator .timer-display {
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-accent-light);
+}
 
 /* Footer */
 .app-footer {
@@ -346,123 +388,7 @@ body {
   box-shadow: 0 6px 10px rgba(59, 130, 246, 0.4);
 }
 
-/* Question Card */
-.question-card {
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  /* New: Simpler background */
-  background-color: var(--color-secondary-bg);
-  border-radius: 0.75rem;
-  border: 1px solid var(--color-border);
-  box-shadow: 0 4px 12px var(--color-shadow-dark);
-  position: relative;
-  overflow: hidden;
-}
-
-/* Removed question-card::before for simplicity */
-
-.question-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.question-info {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.question-number {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-}
-
-.question-indicator {
-  width: 0.5rem;
-  height: 0.5rem;
-  background-color: var(--color-accent); /* Used accent color */
-  border-radius: 50%;
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-/* Kept @keyframes pulse */
-
-.difficulty-badge {
-  font-size: 0.75rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  border: 1px solid;
-}
-
-.difficulty-badge.easy {
-  color: #4ade80;
-  border-color: #4ade80;
-  background-color: rgba(74, 222, 128, 0.15);
-}
-
-.difficulty-badge.medium {
-  color: #facc15;
-  border-color: #facc15;
-  background-color: rgba(250, 204, 21, 0.15);
-}
-
-.difficulty-badge.hard {
-  color: #f87171;
-  border-color: #f87171;
-  background-color: rgba(248, 113, 113, 0.15);
-}
-
-.question-text {
-  color: var(--color-text-secondary); /* Softer color for question text */
-  margin-bottom: 1rem;
-  font-size: 1rem; /* Larger font */
-  line-height: 1.7;
-}
-
-.timer-section {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.timer-display {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.875rem;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
-  color: var(--color-text-secondary);
-}
-
-.timer-progress {
-  flex: 1;
-  background-color: rgba(94, 114, 137, 0.5); /* Darker track */
-  border-radius: 9999px;
-  height: 0.5rem; /* Thinner bar */
-  overflow: hidden;
-}
-
-.timer-bar {
-  height: 100%;
-  border-radius: 9999px;
-  transition: all 0.5s ease;
-}
-
-.timer-bar.good {
-  background: var(--color-accent); /* Single color for good */
-}
-
-.timer-bar.warning {
-  background: #f97316; /* Orange */
-}
-
-.timer-bar.danger {
-  background: #dc2626; /* Red */
-}
+/* Removed Question Card/Related Styles as it's now a message bubble */
 
 /* Error Message */
 .error-message {
@@ -511,8 +437,6 @@ body {
   overflow: hidden;
 }
 
-/* Removed upload-btn::before shimmer */
-
 .upload-btn:hover {
   color: var(--color-accent);
   background-color: rgba(59, 130, 246, 0.1);
@@ -557,8 +481,6 @@ body {
   overflow: hidden;
   background-color: #4b5563; /* Default inactive color */
 }
-
-/* Removed send-btn::before shimmer */
 
 .send-btn.active {
   background: var(--color-accent);
@@ -663,7 +585,24 @@ body {
   box-shadow: 0 4px 12px var(--color-shadow-dark);
 }
 
-/* Kept stat-content, stat-info, stat-value */
+.stat-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-info h3 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
 
 .stat-value.cyan {
   color: var(--color-accent-light);
@@ -805,14 +744,18 @@ body {
   transition: all 0.5s ease;
 }
 
-/* Bar fill colors kept for status differentiation */
+.bar-fill.excellent { background-color: #4ade80; }
+.bar-fill.good { background-color: #facc15; }
+.bar-fill.needs-improvement { background-color: #f87171; }
 
 .performance-label {
   font-size: 0.75rem;
   font-weight: 500;
 }
 
-/* Performance label colors kept */
+.performance-label.excellent { color: #4ade80; }
+.performance-label.good { color: #facc15; }
+.performance-label.needs-improvement { color: #f87171; }
 
 .score-badge {
   display: inline-flex;
@@ -824,7 +767,21 @@ body {
   border: 1px solid;
 }
 
-/* Score badge colors kept */
+.score-badge.excellent { 
+    background-color: rgba(74, 222, 128, 0.15); 
+    border-color: #4ade80;
+    color: #4ade80;
+}
+.score-badge.good { 
+    background-color: rgba(250, 204, 21, 0.15); 
+    border-color: #facc15;
+    color: #facc15;
+}
+.score-badge.needs-improvement { 
+    background-color: rgba(248, 113, 113, 0.15); 
+    border-color: #f87171;
+    color: #f87171;
+}
 
 /* Empty State - Simplified appearance */
 .empty-state {

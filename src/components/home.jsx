@@ -1,20 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../styles/App.css';
 
-// --- Enhanced SVG Icon Components ---
+// --- Enhanced SVG Icon Components (No change here) ---
 const PlusIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-circle">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="12" y1="8" x2="12" y2="16" />
-    <line x1="8" y1="12" x2="16" y2="12" />
-  </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-plus-circle">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="16" />
+        <line x1="8" y1="12" x2="16" y2="12" />
+    </svg>
 );
 
 const SendIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send-horizontal">
-    <path d="m3 3 3 9-3 9 19-9Z" />
-    <path d="M6 12h16" />
-  </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-send-horizontal">
+        <path d="m3 3 3 9-3 9 19-9Z" />
+        <path d="M6 12h16" />
+    </svg>
 );
 
 const BotIcon = () => (
@@ -80,7 +80,7 @@ const TrophyIcon = () => (
     </svg>
 );
 
-// --- Enhanced Dashboard Component ---
+// --- Enhanced Dashboard Component (No change here) ---
 const Dashboard = ({ results, switchToChat }) => (
     <div className="dashboard-container">
         <div className="dashboard-content">
@@ -168,7 +168,7 @@ const Dashboard = ({ results, switchToChat }) => (
                             {results.length > 0 ? (
                                 results.map((result, index) => {
                                     const performanceLevel = result.percentage >= 80 ? 'excellent' : 
-                                                           result.percentage >= 60 ? 'good' : 'needs-improvement';
+                                                            result.percentage >= 60 ? 'good' : 'needs-improvement';
                                     return (
                                         <tr key={result.id} className="table-row">
                                             <td className="table-cell">
@@ -195,7 +195,7 @@ const Dashboard = ({ results, switchToChat }) => (
                                                     </div>
                                                     <span className={`performance-label ${performanceLevel}`}>
                                                         {result.percentage >= 80 ? 'Excellent' :
-                                                         result.percentage >= 60 ? 'Good' : 'Needs Improvement'}
+                                                        result.percentage >= 60 ? 'Good' : 'Needs Improvement'}
                                                     </span>
                                                 </div>
                                             </td>
@@ -285,12 +285,27 @@ const App = () => {
         }
     }, [chatMessages, view]);
 
+    // **MODIFICATION FOR CHAT-LIKE Q&A FLOW**
     useEffect(() => {
+        clearInterval(timerIntervalRef.current);
+
         if (interviewState === 'in_progress' && currentQuestionIndex < questions.length) {
-            const timeLimit = questions[currentQuestionIndex].timeLimit;
+            const currentQ = questions[currentQuestionIndex];
+            
+            // **New:** Add the question to the chat history as a bot message
+            const botQuestionMessage = { 
+                sender: 'bot', 
+                text: `**Question ${currentQuestionIndex + 1}/${questions.length}:**\nDifficulty: _${currentQ.difficulty.toUpperCase()}_\nTime Limit: _${currentQ.timeLimit}s_\n\n${currentQ.question}` 
+            };
+            
+            // Check if the message is already the last one (prevents duplication on component re-render)
+            if (chatMessages[chatMessages.length - 1]?.text !== botQuestionMessage.text) {
+                setChatMessages(prev => [...prev, botQuestionMessage]);
+            }
+            
+            const timeLimit = currentQ.timeLimit;
             setTimer(timeLimit);
             
-            clearInterval(timerIntervalRef.current);
             timerIntervalRef.current = setInterval(() => {
                 setTimer(prev => {
                     if (prev <= 1) {
@@ -318,7 +333,7 @@ const App = () => {
         setError('');
         setIsLoading(true);
         setInterviewState('generating_questions');
-        setChatMessages(prev => [...prev, { sender: 'user', text: `Uploading resume: ${file.name}` }]);
+        setChatMessages(prev => [...prev, { sender: 'user', text: `Uploading resume: **${file.name}**` }]);
 
         try {
             const base64Data = await new Promise((resolve, reject) => {
@@ -342,7 +357,7 @@ const App = () => {
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
             const payload = {
                 contents: [{ role: "user", parts: [{ text: prompt }, resumeContentForAPI] }],
-                 generationConfig: { responseMimeType: "application/json" },
+                  generationConfig: { responseMimeType: "application/json" },
             };
 
             const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -354,16 +369,18 @@ const App = () => {
 
             if (!parsedResult.validation.success) {
                 const missingFields = parsedResult.validation.missing.join(', ');
-                const errorMessage = `Resume validation failed. Missing required fields: ${missingFields}. Please upload a revised resume.`;
+                const errorMessage = `Resume validation failed. Missing required fields: **${missingFields}**. Please upload a revised resume.`;
                 setError(errorMessage);
                 setChatMessages(prev => [...prev, { sender: 'bot', text: errorMessage }]);
                 setInterviewState('start');
             } else {
                 setCurrentUser({ name: parsedResult.validation.name, email: parsedResult.validation.email });
-                const welcomeMessage = `Hello ${parsedResult.validation.name}! I've reviewed your resume and generated 6 questions for our interview. We'll start with the first question now. Good luck!`;
-                setChatMessages(prev => [...prev, { sender: 'bot', text: welcomeMessage }]);
+                const welcomeMessage = `Hello **${parsedResult.validation.name}**! I've reviewed your resume and generated **6 questions** for our interview. We'll start with the first question now. Good luck!`;
+                
                 setQuestions(parsedResult.questions);
                 setInterviewState('in_progress');
+                // Use a functional update to ensure welcome message is added BEFORE the question message in the useEffect
+                setChatMessages(prev => [...prev, { sender: 'bot', text: welcomeMessage }]);
             }
 
         } catch (err) {
@@ -378,25 +395,37 @@ const App = () => {
         }
     };
     
+    // **MODIFIED:** Now immediately displays user answer, updates answer list, and moves to next Q/evaluation
     const handleNextQuestion = (isTimeout = false) => {
         const answer = isTimeout ? "No answer provided within the time limit." : userInput;
-        setUserAnswers(prev => [...prev, { question: questions[currentQuestionIndex].question, answer }]);
+        
+        // 1. Add user message to chat history
+        if (!isTimeout) {
+            setChatMessages(prev => [...prev, { sender: 'user', text: userInput }]);
+        } else {
+            setChatMessages(prev => [...prev, { sender: 'user', text: `**(Timeout)** ${answer}` }]);
+        }
+
+        // 2. Save the answer
+        const updatedUserAnswers = [...userAnswers, { question: questions[currentQuestionIndex].question, answer }];
+        setUserAnswers(updatedUserAnswers);
         
         clearInterval(timerIntervalRef.current);
         setUserInput('');
     
+        // 3. Move to the next state
         if (currentQuestionIndex < questions.length - 1) {
             setCurrentQuestionIndex(prev => prev + 1);
         } else {
             setInterviewState('evaluating');
-            evaluatePerformance([...userAnswers, { question: questions[currentQuestionIndex].question, answer }]);
+            evaluatePerformance(updatedUserAnswers);
         }
     };
 
     const handleSendMessage = (e) => {
         e.preventDefault();
         if (!userInput.trim() || isLoading || interviewState !== 'in_progress') return;
-        setChatMessages(prev => [...prev, { sender: 'user', text: userInput }]);
+        // The user message is now added in handleNextQuestion to ensure it comes immediately before the bot's next message
         handleNextQuestion();
     };
 
@@ -462,11 +491,7 @@ const App = () => {
     };
 
     const currentQuestion = questions[currentQuestionIndex];
-    const difficultyColors = {
-        easy: 'text-green-400 border-green-400',
-        medium: 'text-yellow-400 border-yellow-400',
-        hard: 'text-red-400 border-red-400',
-    };
+    // Removed difficultyColors as question-card is no longer used in footer
 
     return (
         <div className="app-container">
@@ -497,14 +522,15 @@ const App = () => {
                     <main className="main-content">
                         <div className="chat-container">
                             {chatMessages.map((msg, index) => (
+                                // **MODIFIED:** Added 'bot-question' class for styling when the message contains a question
                                 <div key={index} className={`chat-message ${msg.sender === 'user' ? 'user' : ''}`}>
                                     {msg.sender === 'bot' && (
                                         <div className="message-avatar bot">
                                             <BotIcon />
                                         </div>
                                     )}
-                                    <div className={`message-bubble ${msg.sender === 'user' ? 'user' : 'bot'}`}>
-                                        <p className="message-text" dangerouslySetInnerHTML={{ __html: msg.text.replace(/\\(.?)\\*/g, '<strong>$1</strong>') }}></p>
+                                    <div className={`message-bubble ${msg.sender === 'user' ? 'user' : 'bot'} ${msg.text.includes('**Question') ? 'bot-question' : ''}`}>
+                                        <p className="message-text" dangerouslySetInnerHTML={{ __html: msg.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>').replace(/_(.*?)_/g, '<em>$1</em>') }}></p>
                                     </div>
                                     {msg.sender === 'user' && (
                                         <div className="message-avatar user">
@@ -513,6 +539,26 @@ const App = () => {
                                     )}
                                 </div>
                             ))}
+                            {/* **NEW**: Timer displayed inline at the bottom of the chat area */}
+                            {interviewState === 'in_progress' && currentQuestion && (
+                                <div className="timer-footer-indicator">
+                                    <div className="timer-display">
+                                        <ClockIcon />
+                                        <span>Time Remaining: **{timer}s**</span>
+                                    </div>
+                                    <div className="timer-progress">
+                                        <div 
+                                            className={`timer-bar ${
+                                                timer > currentQuestion.timeLimit * 0.5 ? 'good' :
+                                                timer > currentQuestion.timeLimit * 0.25 ? 'warning' :
+                                                'danger'
+                                            }`}
+                                            style={{ width: `${(timer / currentQuestion.timeLimit) * 100}%` }}
+                                        ></div>
+                                    </div>
+                                </div>
+                            )}
+
                             {isLoading && interviewState !== 'in_progress' && (
                                 <div className="loading-message">
                                     <div className="message-avatar bot">
@@ -548,36 +594,7 @@ const App = () => {
                                     </button>
                                 </div>
                             )}
-                            {interviewState === 'in_progress' && currentQuestion && (
-                                <div className="question-card">
-                                    <div className="question-header">
-                                        <div className="question-info">
-                                            <span className="question-number">Question {currentQuestionIndex + 1} of {questions.length}</span>
-                                            <div className="question-indicator"></div>
-                                        </div>
-                                        <span className={`difficulty-badge ${currentQuestion.difficulty}`}>
-                                            {currentQuestion.difficulty}
-                                        </span>
-                                    </div>
-                                    <p className="question-text">{currentQuestion.question}</p>
-                                    <div className="timer-section">
-                                        <div className="timer-display">
-                                            <ClockIcon />
-                                            <span>{timer}s</span>
-                                        </div>
-                                        <div className="timer-progress">
-                                            <div 
-                                                className={`timer-bar ${
-                                                    timer > currentQuestion.timeLimit * 0.5 ? 'good' :
-                                                    timer > currentQuestion.timeLimit * 0.25 ? 'warning' :
-                                                    'danger'
-                                                }`}
-                                                style={{ width: `${(timer / currentQuestion.timeLimit) * 100}%` }}
-                                            ></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
+                            {/* Removed question card here - it is now inside the main chat area */}
                             {error && (
                                 <div className="error-message">
                                     <p className="error-text">{error}</p>
@@ -599,17 +616,17 @@ const App = () => {
                                     value={userInput}
                                     onChange={(e) => setUserInput(e.target.value)}
                                     placeholder={
-                                        interviewState === 'start' ? "Upload your resume to begin the interview..." :
-                                        interviewState === 'in_progress' ? "Type your answer here..." :
-                                        "Interview has ended."
+                                        interviewState === 'start' ? "Upload a PDF resume to start..." :
+                                        interviewState === 'in_progress' ? `Type your answer for Question ${currentQuestionIndex + 1}...` :
+                                        "Please wait for the evaluation..."
                                     }
+                                    disabled={isLoading || interviewState !== 'in_progress'}
                                     className="text-input"
-                                    disabled={interviewState !== 'in_progress' || timer === 0}
                                 />
-                                <button 
-                                    type="submit" 
-                                    className={`send-btn ${userInput.trim() && interviewState === 'in_progress' && timer > 0 ? 'active' : 'disabled'}`}
-                                    disabled={!userInput.trim() || interviewState !== 'in_progress' || timer === 0} 
+                                <button
+                                    type="submit"
+                                    className={`send-btn ${userInput.trim() && interviewState === 'in_progress' ? 'active' : ''}`}
+                                    disabled={!userInput.trim() || isLoading || interviewState !== 'in_progress'}
                                     aria-label="Send Message"
                                 >
                                     <SendIcon />
